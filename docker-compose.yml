@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: multipower-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: multipower
+      POSTGRES_PASSWORD: multipower
+      POSTGRES_DB: multipowerdb
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+
+  metabase:
+    image: metabase/metabase:latest
+    container_name: multipower-metabase
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+
+
+volumes:
+  pgdata:
