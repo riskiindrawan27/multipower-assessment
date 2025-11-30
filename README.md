@@ -99,21 +99,6 @@ interchange: <N> rows
 
 ## 7. Run Part A Analytics
 
-### Option A – Pure SQL
-
-Connect to the database using any SQL client (psql, DBeaver, DataGrip, etc.) and run:
-
-```sql
-\i scripts/analysis.sql
-```
-
-The file contains four sections:
-
-1. **Top Movers** – top 10 fastest-moving parts (highest quantity sold).
-2. **Restocking Needs** – inventory rows where `stock_on_hand < min_stock`.
-3. **Lost Sales Analysis** – transactions where the requested part is out of stock, but a valid alternate part exists in the same branch and has inventory available, yet has not been sold in that branch.
-4. **Supply Chain Optimization** – identifies which branch holds the largest excess stock for the single highest-demand part in the company.
-
 ### Option B – Python Helper
 
 ```bash
@@ -122,7 +107,13 @@ python scripts/analysis.py
 
 This will execute the same queries via SQLAlchemy and print the top rows using Markdown-style tables.
 
-## 8. Environment Variables (Optional)
+1. **Top Movers** – top 10 fastest-moving parts (highest quantity sold).
+2. **Restocking Needs** – inventory rows where `stock_on_hand < min_stock`.
+3. **Lost Sales Analysis** – transactions where the requested part is out of stock, but a valid alternate part exists in the same branch and has inventory available, yet has not been sold in that branch.
+4. **Supply Chain Optimization** – identifies which branch holds the largest excess stock for the single highest-demand part in the company.
+
+
+## 8. Environment Variables
 
 By default, the scripts assume:
 
@@ -140,7 +131,7 @@ You can override these by exporting environment variables before running the scr
 - Branches are treated as **autonomous** (no cross-branch fulfilment) except when explicitly analysing transfers or optimisation scenarios.
 - The schema is intentionally simple and can be extended into a dimensional/star schema if needed for BI/analytics tools.
 
-## 10. Bonus: Star Schema & Metabase Dashboard
+## 10. Star Schema & Metabase Dashboard
 
 ### 10.1 Build the Star Schema
 
