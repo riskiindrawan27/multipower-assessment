@@ -99,7 +99,7 @@ interchange: <N> rows
 
 ## 7. Run Part A Analytics
 
-### Option B – Python Helper
+### Python Helper
 
 ```bash
 python scripts/analysis.py
